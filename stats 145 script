@@ -1,0 +1,32 @@
+library(readr)
+data<-read_csv("data.csv")
+dim(data)
+names(data)
+summary(data)
+# descriptigve statistics
+mean(data$championsip_count)
+sd(data$championsip_count)
+min(data$championsip_count)
+max(data$championsip_count)
+
+mean(data$all_time_wins)
+sd(data$all_time_wins)
+min(data$all_time_wins)
+max(data$all_time_wins)
+
+# linear regression test
+lm <- lm(championsip_count ~ all_time_wins, data = data)
+summary(lm)
+
+
+#scatter plot
+plot <- plot(data$championsip_count, data$all_time_wins)
+print(plot)
+
+# add x line and y line for means
+meany <- mean(data$championsip_count)
+meanx <- mean(data$all_time_wins)
+
+
+abline(v = meany, col = "black")
+abline(h = meanx, col = "black")
